@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menjelajahi Dunia Emosi: Belajar Psikologi Bersama Miguel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            marigold: {
+              50: '#FFF8ED',
+              100: '#FFEFD4',
+              200: '#FFDCA8',
+              300: '#FFC270',
+              400: '#FF9D37',
+              500: '#F97E10',
+              600: '#EA6206',
+              700: '#C24907',
+            },
+            twilight: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              600: '#5B21B6',
+              800: '#2E1065',
+              900: '#1E0B4B',
+            },
+            cream: '#FFFBF5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(255, 194, 112, 0.25) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(251, 146, 60, 0.18) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+
+    .music-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: rgba(249, 126, 16, 0.45);
+      animation: pulseRing 2s infinite;
+      z-index: -1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF8ED;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFDCA8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF9D37;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-marigold-200 selection:text-twilight-900">
+
+  <!-- TOP HEADER BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-marigold-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Quick Home -->
+      <button onclick="goToSlide(0)" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-marigold-400 to-rose-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <!-- Guitar & Heart Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <p class="font-display font-bold text-sm text-twilight-900 leading-tight">Dunia Emosi</p>
+          <p class="text-[11px] text-slate-500 font-medium">Belajar Psikologi Bersama Miguel</p>
+        </div>
+      </button>
+
+      <!-- Progress Indicator -->
+      <div class="flex-1 max-w-xs sm:max-w-md mx-2">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+          <span id="header-section-label" class="truncate text-twilight-800">Sampul Petualangan</span>
+          <span id="header-slide-counter" class="text-marigold-600 shrink-0 ml-2">0 / 20</span>
+        </div>
+        <div class="w-full h-2.5 bg-marigold-100 rounded-full overflow-hidden p-0.5">
+          <div id="header-progress-bar" class="h-full bg-gradient-to-r from-marigold-400 via-orange-500 to-purple-600 rounded-full transition-all duration-500" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Controls: Slide Jump & Music Toggle -->
+      <div class="flex items-center gap-2">
+        <button onclick="goToSlide(1)" title="Menu Petualangan" class="px-3 py-2 rounded-xl bg-twilight-50 hover:bg-twilight-100 text-twilight-800 text-xs font-bold transition flex items-center gap-1.5 border border-twilight-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span class="hidden md:inline">Menu</span>
+        </button>
+
+        <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="Putar atau Jeda Musik Latar" class="relative w-10 h-10 rounded-full bg-marigold-100 hover:bg-marigold-200 text-marigold-700 flex items-center justify-center transition shadow-sm border border-marigold-300">
+          <!-- Speaker Off Icon (Default) -->
+          <svg id="icon-speaker-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+          <!-- Speaker On Icon -->
+          <svg id="icon-speaker-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT STAGE -->
+  <main id="app-stage" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-center">
+    <!-- Dynamic slide content injected here -->
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (Hidden on Slide 0) -->
+  <footer id="bottom-nav" class="hidden sticky bottom-0 z-30 backdrop-blur-md bg-white/85 border-t border-marigold-200/80 py-3 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <button id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-white hover:bg-marigold-50 text-slate-700 font-bold text-sm border border-slate-200 shadow-sm transition active:scale-95 flex items-center gap-1.5">
+        <span>‹ Kembali</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="goToSlide(1)" class="px-4 py-2.5 rounded-2xl bg-twilight-50 hover:bg-twilight-100 text-twilight-800 font-bold text-sm border border-twilight-200 transition active:scale-95">
+          Menu
+        </button>
+        <!-- Quick Slide Selector Dropdown -->
+        <select id="slide-jump-select" onchange="goToSlide(Number(this.value))" aria-label="Pilih Halaman" class="hidden sm:block px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-marigold-400">
+        </select>
+      </div>
+
+      <button id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-2.5 rounded-2xl bg-gradient-to-r from-marigold-500 to-orange-500 hover:from-marigold-600 hover:to-orange-600 text-white font-bold text-sm shadow-md shadow-marigold-500/25 transition active:scale-95 flex items-center gap-1.5">
+        <span id="btn-next-label">Lanjut ›</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- TOAST / NOTIFICATION BOX -->
+  <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toast-content" class="px-5 py-3 rounded-2xl bg-twilight-900 text-white text-sm font-semibold shadow-xl border border-white/10 flex items-center gap-2">
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API: SOFT ACOUSTIC GUITAR / MARIGOLD AMBIENT SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    let noteStep = 0;
+
+    // Gentle warm Mexican/folk inspired acoustic arpeggio frequencies (C major / Am / F / G)
+    const melodyPattern = [
+      // Bar 1: Cmaj7
+      261.63, 329.63, 392.00, 493.88, 392.00, 329.63,
+      // Bar 2: Am7
+      220.00, 261.63, 329.63, 392.00, 329.63, 261.63,
+      // Bar 3: Fmaj7
+      174.61, 220.00, 261.63, 329.63, 261.63, 220.00,
+      // Bar 4: G6
+      196.00, 246.94, 293.66, 329.63, 293.66, 246.94
+    ];
+
+    function playPluckedNote(freq) {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+
+      // Primary warm string oscillator
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now); // subtle octave harmonic
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, now);
+      filter.frequency.exponentialRampToValueAtTime(320, now + 1.2);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.18, now);
+
+      osc1.connect(filter);
+      osc2.connect(harmonicGain);
+      harmonicGain.connect(filter);
+
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 1.4);
+      osc2.stop(now + 1.4);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-toggle-btn');
+      const iconOff = document.getElementById('icon-speaker-off');
+      const iconOn = document.getElementById('icon-speaker-on');
+
+      if (!isMusicPlaying) {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isMusicPlaying = true;
+        btn.classList.add('music-pulse', 'bg-marigold-500', 'text-white', 'border-marigold-600');
+        btn.classList.remove('bg-marigold-100', 'text-marigold-700');
+        iconOff.classList.add('hidden');
+        iconOn.classList.remove('hidden');
+
+        playPluckedNote(melodyPattern[noteStep % melodyPattern.length]);
+        noteStep++;
+        musicInterval = setInterval(() => {
+          playPluckedNote(melodyPattern[noteStep % melodyPattern.length]);
+          noteStep++;
+        }, 520);
+
+        showToast('🎵 Musik latar akustik lembut diputar');
+      } else {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        btn.classList.remove('music-pulse', 'bg-marigold-500', 'text-white', 'border-marigold-600');
+        btn.classList.add('bg-marigold-100', 'text-marigold-700');
+        iconOff.classList.remove('hidden');
+        iconOn.classList.add('hidden');
+        showToast('🔇 Musik latar dijeda');
+      }
+    }
+
+    function playFeedbackTone(isCorrect) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        if (isCorrect) {
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        } else {
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(195, now + 0.18);
+        }
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const content = document.getElementById('toast-content');
+      content.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE EDUCATIONAL DATA FROM PPT
+    // =========================================================================
+    const slideTitles = [
+      "Sampul Petualangan",
+      "1. Menu Petualangan",
+      "2. Apa Itu Psikologi?",
+      "3. Mengapa Psikologi Penting?",
+      "4. Mengenal Emosi",
+      "5. Jenis-Jenis Emosi",
+      "6. Petualangan Mengenali Emosi",
+      "7. Mengenal Kecerdasan Emosional",
+      "8. Belajar Empati Bersama Miguel",
+      "9. Cara Mengelola Emosi",
+      "10. Mini Game: Tebak Emosi",
+      "11. Kuis Utama (Soal 1–4)",
+      "12. Kuis Utama (Soal 5–8)",
+      "13. Kuis Utama (Soal 9–12)",
+      "14. Kuis Utama (Soal 13–16)",
+      "15. Kuis Utama (Soal 17–20)",
+      "16. Kunci Jawaban",
+      "17. Hasil Kuis",
+      "18. Refleksi Diri",
+      "19. Kesimpulan",
+      "20. Penutup"
+    ];
+
+    const emotionsData = [
+      {
+        id: 'bahagia',
+        name: 'Bahagia',
+        emoji: '😄',
+        color: 'from-amber-400 to-yellow-500',
+        bgLight: 'bg-amber-50 border-amber-200 text-amber-900',
+        badge: 'bg-amber-100 text-amber-800',
+        desc: 'Perasaan senang dan puas saat hal baik terjadi.',
+        example: 'Contoh: lulus ujian, bertemu sahabat.'
+      },
+      {
+        id: 'sedih',
+        name: 'Sedih',
+        emoji: '😢',
+        color: 'from-sky-400 to-blue-600',
+        bgLight: 'bg-sky-50 border-sky-200 text-sky-900',
+        badge: 'bg-sky-100 text-sky-800',
+        desc: 'Perasaan kehilangan atau kecewa.',
+        example: 'Contoh: gagal lolos seleksi, berpisah dengan teman.'
+      },
+      {
+        id: 'marah',
+        name: 'Marah',
+        emoji: '😠',
+        color: 'from-rose-500 to-red-600',
+        bgLight: 'bg-rose-50 border-rose-200 text-rose-900',
+        badge: 'bg-rose-100 text-rose-800',
+        desc: 'Respons saat merasa diperlakukan tidak adil atau terhalang.',
+        example: 'Contoh: barangmu dirusak.'
+      },
+      {
+        id: 'takut',
+        name: 'Takut',
+        emoji: '😨',
+        color: 'from-purple-500 to-indigo-600',
+        bgLight: 'bg-purple-50 border-purple-200 text-purple-900',
+        badge: 'bg-purple-100 text-purple-800',
+        desc: 'Respons saat merasa ada ancaman atau bahaya.',
+        example: 'Contoh: presentasi pertama, tempat gelap.'
+      },
+      {
+        id: 'terkejut',
+        name: 'Terkejut',
+        emoji: '😲',
+        color: 'from-orange-400 to-amber-600',
+        bgLight: 'bg-orange-50 border-orange-200 text-orange-900',
+        badge: 'bg-orange-100 text-orange-800',
+        desc: 'Reaksi singkat terhadap kejadian mendadak.',
+        example: 'Contoh: kejutan ulang tahun, suara keras.'
+      },
+      {
+        id: 'jijik',
+        name: 'Jijik',
+        emoji: '🤢',
+        color: 'from-emerald-500 to-teal-600',
+        bgLight: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        badge: 'bg-emerald-100 text-emerald-800',
+        desc: 'Reaksi menolak sesuatu yang dianggap kotor atau tidak enak.',
+        example: 'Contoh: makanan basi.'
+      }
+    ];
+
+    const caseStudiesSlide6 = [
+      {
+        id: 1,
+        title: 'Situasi 1',
+        story: 'Rayhan berlatih berminggu-minggu, tetapi namanya tidak terpanggil untuk lomba.',
+        correct: 'Sedih',
+        options: [
+          { label: 'Bahagia', isCorrect: false, feedback: 'Coba lagi! Tidak terpanggil bukan kabar yang menyenangkan.' },
+          { label: 'Sedih', isCorrect: true, feedback: 'Benar! Usaha keras yang belum berhasil wajar terasa sedih.' },
+          { label: 'Marah', isCorrect: false, feedback: 'Coba lagi! Tidak ada pihak yang berbuat tidak adil di sini.' },
+          { label: 'Takut', isCorrect: false, feedback: 'Coba lagi! Tidak ada ancaman atau bahaya di sini.' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Situasi 2',
+        story: 'Sari mendapati barang kesayangannya dirusak orang lain dengan sengaja.',
+        correct: 'Marah',
+        options: [
+          { label: 'Bahagia', isCorrect: false, feedback: 'Coba lagi! Barang yang rusak tidak membuat orang gembira.' },
+          { label: 'Sedih', isCorrect: false, feedback: 'Coba lagi! Bisa ikut sedih, tetapi ada ketidakadilan di sini.' },
+          { label: 'Marah', isCorrect: true, feedback: 'Benar! Diperlakukan tidak adil biasanya memicu rasa marah.' },
+          { label: 'Takut', isCorrect: false, feedback: 'Coba lagi! Sari merasa dirugikan, bukan terancam.' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Situasi 3',
+        story: 'Dimas harus presentasi di depan kelas, tangannya dingin dan gemetar.',
+        correct: 'Takut',
+        options: [
+          { label: 'Bahagia', isCorrect: false, feedback: 'Coba lagi! Gemetar sebelum tampil bukan tanda gembira.' },
+          { label: 'Sedih', isCorrect: false, feedback: 'Coba lagi! Tidak ada kehilangan di cerita ini.' },
+          { label: 'Marah', isCorrect: false, feedback: 'Coba lagi! Dimas tidak sedang merasa dirugikan.' },
+          { label: 'Takut', isCorrect: true, feedback: 'Benar! Tubuh bereaksi saat situasi terasa mengancam.' }
+        ]
+      }
+    ];
+
+    const miguelEmpathyCards = [
+      {
+        step: '1. Dengarkan dengan sungguh-sungguh',
+        shortTitle: 'Dengarkan',
+        icon: '👂',
+        detail: 'Miguel mulai menyimak cerita keluarganya tanpa memotong. Dengan mendengar, kita tahu apa yang sebenarnya dirasakan orang lain.'
+      },
+      {
+        step: '2. Pahami sudut pandangnya',
+        shortTitle: 'Pahami',
+        icon: '💡',
+        detail: 'Larangan musik berawal dari rasa sakit masa lalu. Bertanya "mengapa ia merasa begitu?" membantu kita memahami perasaannya.'
+      },
+      {
+        step: '3. Hargai perbedaan',
+        shortTitle: 'Hargai',
+        icon: '🤝',
+        detail: 'Miguel dan keluarganya boleh berbeda pandangan. Empati berarti menghargai perbedaan tanpa menghakimi.'
+      }
+    ];
+
+    const miniGameSituations = [
+      {
+        num: 1,
+        text: '1. Kamu menerima kabar lolos beasiswa!',
+        options: [
+          { label: 'Bahagia', emoji: '😄', isCorrect: true, feedback: 'Benar! Kabar baik memicu rasa bahagia.' },
+          { label: 'Marah', emoji: '😠', isCorrect: false, feedback: 'Coba lagi! Tidak ada yang merugikanmu di sini.' },
+          { label: 'Takut', emoji: '😨', isCorrect: false, feedback: 'Coba lagi! Kabar ini justru menyenangkan.' }
+        ]
+      },
+      {
+        num: 2,
+        text: '2. Terdengar suara petir keras tepat di dekat jendela.',
+        options: [
+          { label: 'Jijik', emoji: '🤢', isCorrect: false, feedback: 'Coba lagi! Jijik muncul pada hal yang menjijikkan.' },
+          { label: 'Terkejut', emoji: '😲', isCorrect: true, feedback: 'Benar! Kejadian mendadak memicu rasa terkejut.' },
+          { label: 'Sedih', emoji: '😢', isCorrect: false, feedback: 'Coba lagi! Tidak ada kehilangan di sini.' }
+        ]
+      },
+      {
+        num: 3,
+        text: '3. Makananmu ternyata berbau basi dan berlendir.',
+        options: [
+          { label: 'Bahagia', emoji: '😄', isCorrect: false, feedback: 'Coba lagi! Makanan basi tidak menyenangkan.' },
+          { label: 'Takut', emoji: '😨', isCorrect: false, feedback: 'Coba lagi! Tidak ada ancaman, hanya tidak enak.' },
+          { label: 'Jijik', emoji: '🤢', isCorrect: true, feedback: 'Benar! Hal kotor atau basi memicu rasa jijik.' }
+        ]
+      },
+      {
+        num: 4,
+        text: '4. Hewan peliharaanmu sakit dan harus dirawat di klinik.',
+        options: [
+          { label: 'Sedih', emoji: '😢', isCorrect: true, feedback: 'Benar! Khawatir dan kehilangan terasa sedih.' },
+          { label: 'Terkejut', emoji: '😲', isCorrect: false, feedback: 'Coba lagi! Kamu sudah tahu ia sakit, bukan mendadak.' },
+          { label: 'Jijik', emoji: '🤢', isCorrect: false, feedback: 'Coba lagi! Ini bukan soal sesuatu yang menjijikkan.' }
+        ]
+      },
+      {
+        num: 5,
+        text: '5. Antreanmu diserobot orang lain tanpa permisi.',
+        options: [
+          { label: 'Bahagia', emoji: '😄', isCorrect: false, feedback: 'Coba lagi! Diserobot tidak membuat gembira.' },
+          { label: 'Marah', emoji: '😠', isCorrect: true, feedback: 'Benar! Perlakuan tidak adil memicu rasa marah.' },
+          { label: 'Sedih', emoji: '😢', isCorrect: false, feedback: 'Coba lagi! Lebih tepat marah karena merasa tidak adil.' }
+        ]
+      }
+    ];
+
+    const quizQuestions = [
+      // Slide 11: 1-4
+      {
+        num: 1,
+        question: 'Psikologi adalah ilmu yang mempelajari …',
+        options: [
+          { key: 'A', text: 'Pergerakan bintang dan planet' },
+          { key: 'B', text: 'Perilaku dan proses mental manusia' },
+          { key: 'C', text: 'Cara membangun gedung' },
+          { key: 'D', text: 'Perubahan harga barang' }
+        ],
+        correct: 'B'
+      },
+      {
+        num: 2,
+        question: 'Contoh perilaku yang bisa diamati langsung adalah …',
+        options: [
+          { key: 'A', text: 'Ingatan masa kecil' },
+          { key: 'B', text: 'Mimpi semalam' },
+          { key: 'C', text: 'Menyapa teman sambil tersenyum' },
+          { key: 'D', text: 'Rencana yang masih di pikiran' }
+        ],
+        correct: 'C'
+      },
+      {
+        num: 3,
+        question: 'Contoh proses mental adalah …',
+        options: [
+          { key: 'A', text: 'Mengingat rumus saat ujian' },
+          { key: 'B', text: 'Berlari di lapangan' },
+          { key: 'C', text: 'Menyapu halaman' },
+          { key: 'D', text: 'Melompat tali' }
+        ],
+        correct: 'A'
+      },
+      {
+        num: 4,
+        question: 'Salah satu manfaat belajar psikologi adalah …',
+        options: [
+          { key: 'A', text: 'Selalu menang saat berdebat' },
+          { key: 'B', text: 'Bisa membaca pikiran siapa pun' },
+          { key: 'C', text: 'Menghindari semua masalah' },
+          { key: 'D', text: 'Memahami diri dan orang lain' }
+        ],
+        correct: 'D'
+      },
+      // Slide 12: 5-8
+      {
+        num: 5,
+        question: 'Emosi adalah …',
+        options: [
+          { key: 'A', text: 'Nama sebuah mata kuliah' },
+          { key: 'B', text: 'Reaksi perasaan terhadap suatu peristiwa' },
+          { key: 'C', text: 'Alat untuk menghitung' },
+          { key: 'D', text: 'Kebiasaan makan' }
+        ],
+        correct: 'B'
+      },
+      {
+        num: 6,
+        question: 'Mengapa emosi penting bagi manusia?',
+        options: [
+          { key: 'A', text: 'Membantu kita menanggapi situasi' },
+          { key: 'B', text: 'Membuat kita berhenti berpikir' },
+          { key: 'C', text: 'Hanya dimiliki anak-anak' },
+          { key: 'D', text: 'Tidak berpengaruh apa pun' }
+        ],
+        correct: 'A'
+      },
+      {
+        num: 7,
+        question: 'Mana yang termasuk enam emosi dasar?',
+        options: [
+          { key: 'A', text: 'Iri dan bangga' },
+          { key: 'B', text: 'Rindu dan malu' },
+          { key: 'C', text: 'Bahagia dan sedih' },
+          { key: 'D', text: 'Bosan dan lelah' }
+        ],
+        correct: 'C'
+      },
+      {
+        num: 8,
+        question: 'Ana mendengar suara aneh di rumah kosong, jantungnya berdebar. Emosinya …',
+        options: [
+          { key: 'A', text: 'Bahagia' },
+          { key: 'B', text: 'Marah' },
+          { key: 'C', text: 'Jijik' },
+          { key: 'D', text: 'Takut' }
+        ],
+        correct: 'D'
+      },
+      // Slide 13: 9-12
+      {
+        num: 9,
+        question: 'Doni sengaja diganggu temannya hingga mengepalkan tangan. Emosinya …',
+        options: [
+          { key: 'A', text: 'Sedih' },
+          { key: 'B', text: 'Marah' },
+          { key: 'C', text: 'Terkejut' },
+          { key: 'D', text: 'Bahagia' }
+        ],
+        correct: 'B'
+      },
+      {
+        num: 10,
+        question: 'Rina menangis karena kucing kesayangannya hilang. Emosinya …',
+        options: [
+          { key: 'A', text: 'Sedih' },
+          { key: 'B', text: 'Takut' },
+          { key: 'C', text: 'Jijik' },
+          { key: 'D', text: 'Marah' }
+        ],
+        correct: 'A'
+      },
+      {
+        num: 11,
+        question: 'Rafi mencium bau sampah busuk lalu menutup hidung. Emosinya …',
+        options: [
+          { key: 'A', text: 'Bahagia' },
+          { key: 'B', text: 'Sedih' },
+          { key: 'C', text: 'Jijik' },
+          { key: 'D', text: 'Terkejut' }
+        ],
+        correct: 'C'
+      },
+      {
+        num: 12,
+        question: 'Kecerdasan emosional adalah kemampuan …',
+        options: [
+          { key: 'A', text: 'Menghafal banyak materi' },
+          { key: 'B', text: 'Menyembunyikan semua perasaan' },
+          { key: 'C', text: 'Selalu menang dari orang lain' },
+          { key: 'D', text: 'Mengenali dan mengelola emosi' }
+        ],
+        correct: 'D'
+      },
+      // Slide 14: 13-16
+      {
+        num: 13,
+        question: 'Yang BUKAN komponen kecerdasan emosional adalah …',
+        options: [
+          { key: 'A', text: 'Mengenali emosi' },
+          { key: 'B', text: 'Memaksa orang menuruti kita' },
+          { key: 'C', text: 'Memahami emosi orang lain' },
+          { key: 'D', text: 'Membangun hubungan baik' }
+        ],
+        correct: 'B'
+      },
+      {
+        num: 14,
+        question: 'Lia sadar dirinya cemas sebelum ujian. Ini contoh …',
+        options: [
+          { key: 'A', text: 'Mengenali emosi' },
+          { key: 'B', text: 'Memahami emosi orang lain' },
+          { key: 'C', text: 'Membangun hubungan' },
+          { key: 'D', text: 'Mengabaikan emosi' }
+        ],
+        correct: 'A'
+      },
+      {
+        num: 15,
+        question: 'Empati adalah kemampuan untuk …',
+        options: [
+          { key: 'A', text: 'Mengikuti semua pendapat' },
+          { key: 'B', text: 'Memberi nasihat tanpa mendengar' },
+          { key: 'C', text: 'Memahami perasaan orang lain' },
+          { key: 'D', text: 'Menjauhi orang yang sedih' }
+        ],
+        correct: 'C'
+      },
+      {
+        num: 16,
+        question: 'Miguel berusaha memahami alasan keluarganya melarang musik. Ini contoh …',
+        options: [
+          { key: 'A', text: 'Egois' },
+          { key: 'B', text: 'Kemarahan' },
+          { key: 'C', text: 'Ketakutan' },
+          { key: 'D', text: 'Empati' }
+        ],
+        correct: 'D'
+      },
+      // Slide 15: 17-20
+      {
+        num: 17,
+        question: 'Temanmu berbeda pendapat. Sikap yang empatik adalah …',
+        options: [
+          { key: 'A', text: 'Mendengarkan dan menghargai pendapatnya' },
+          { key: 'B', text: 'Menertawakan pendapatnya' },
+          { key: 'C', text: 'Memaksanya setuju' },
+          { key: 'D', text: 'Mengabaikannya' }
+        ],
+        correct: 'A'
+      },
+      {
+        num: 18,
+        question: 'Langkah pertama dalam mengelola emosi adalah …',
+        options: [
+          { key: 'A', text: 'Memendam tanpa disadari' },
+          { key: 'B', text: 'Mengenali perasaan yang muncul' },
+          { key: 'C', text: 'Menyalahkan orang lain' },
+          { key: 'D', text: 'Menjauhi semua orang' }
+        ],
+        correct: 'B'
+      },
+      {
+        num: 19,
+        question: 'Saat sangat marah, cara yang sehat adalah …',
+        options: [
+          { key: 'A', text: 'Membentak orang sekitar' },
+          { key: 'B', text: 'Membanting barang' },
+          { key: 'C', text: 'Mengambil jeda dan mengatur napas' },
+          { key: 'D', text: 'Menyimpan dendam' }
+        ],
+        correct: 'C'
+      },
+      {
+        num: 20,
+        question: 'Jika emosi terasa berat dihadapi sendiri, sebaiknya …',
+        options: [
+          { key: 'A', text: 'Menutup diri' },
+          { key: 'B', text: 'Menyalahkan diri sendiri' },
+          { key: 'C', text: 'Berpura-pura baik-baik saja' },
+          { key: 'D', text: 'Mencari dukungan orang tepercaya' }
+        ],
+        correct: 'D'
+      }
+    ];
+
+    const reflectionIdeas = [
+      {
+        id: 'jurnal',
+        title: 'Tulis di jurnal',
+        icon: '📓',
+        heading: 'Menulis jurnal',
+        desc: 'Tuliskan perasaanmu selama 5 menit. Menuangkannya ke kertas membantu pikiran lebih tenang dan jelas.'
+      },
+      {
+        id: 'cerita',
+        title: 'Ceritakan ke orang tepercaya',
+        icon: '💬',
+        heading: 'Bercerita',
+        desc: 'Berbagi dengan teman, keluarga, atau konselor bisa meringankan beban. Meminta bantuan adalah tanda kuat.'
+      },
+      {
+        id: 'napas',
+        title: 'Tarik napas dalam',
+        icon: '🌬️',
+        heading: 'Bernapas',
+        desc: 'Tarik napas 4 hitungan, tahan sebentar, hembuskan perlahan. Ulangi beberapa kali sampai terasa lebih tenang.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentSlide: 0,
+      selectedEmotionIndex: 0,
+      caseAnswers: {}, // { 1: { label, isCorrect, feedback } }
+      selectedMiguelCard: 0,
+      miniGameAnswers: {}, // { 1: { label, isCorrect, feedback } }
+      quizAnswers: {}, // { 1: 'B', ... }
+      manualScoreCount: null, // null means auto-calculated from quizAnswers
+      selectedReflectionIdea: 0,
+      reflectionJournalText: '',
+      breathingActive: false
+    };
+
+    // Populate dropdown selector
+    function initSlideDropdown() {
+      const sel = document.getElementById('slide-jump-select');
+      sel.innerHTML = slideTitles
+        .map((title, idx) => `<option value="${idx}">${title}</option>`)
+        .join('');
+    }
+
+    // =========================================================================
+    // 4. SVG CHARACTER ILLUSTRATION (MIGUEL & GUITAR)
+    // =========================================================================
+    function getMiguelIllustrationSVG(sizeClass = "w-44 h-44") {
+      return `
+        <svg viewBox="0 0 240 240" class="${sizeClass} mx-auto drop-shadow-lg animate-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Warm Marigold Aura -->
+          <circle cx="120" cy="120" r="108" fill="url(#miguelBg)" />
+          <circle cx="120" cy="120" r="96" stroke="#FDBA74" stroke-width="2" stroke-dasharray="6 6" />
+          
+          <!-- Floating Musical Notes -->
+          <path d="M52 72V48L68 44V68" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="72" r="5" fill="#EA580C"/>
+          <circle cx="64" cy="68" r="5" fill="#EA580C"/>
+          
+          <path d="M186 64V44L198 41V61" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="182" cy="64" r="4.5" fill="#7C3AED"/>
+
+          <!-- Red Hoodie Body -->
+          <path d="M68 205C68 172 90 156 120 156C150 156 172 172 172 205" fill="#DC2626"/>
+          <path d="M96 158L120 182L144 158" fill="#991B1B"/>
+          <!-- Hoodie Drawstrings -->
+          <path d="M111 174V194" stroke="#FEF2F2" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M129 174V194" stroke="#FEF2F2" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Neck -->
+          <rect x="110" y="136" width="20" height="24" rx="8" fill="#E09F7D"/>
+
+          <!-- Head -->
+          <path d="M84 96C84 72 100 58 120 58C140 58 156 72 156 96C156 124 140 142 120 142C100 142 84 124 84 96Z" fill="#F1B392"/>
+          
+          <!-- Ears -->
+          <circle cx="83" cy="102" r="8" fill="#E09F7D"/>
+          <circle cx="157" cy="102" r="8" fill="#E09F7D"/>
+
+          <!-- Hair (Dark textured) -->
+          <path d="M81 94C79 66 96 48 122 48C148 48 162 66 159 94C157 80 148 70 136 69C125 68 118 75 107 74C95 73 86 81 81 94Z" fill="#1E1B4B"/>
+          <path d="M112 49C118 42 132 42 138 50" stroke="#1E1B4B" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Eyebrows -->
+          <path d="M96 87C100 84 107 84 111 87" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M129 87C133 84 140 84 144 87" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Eyes -->
+          <circle cx="104" cy="98" r="5" fill="#1E1B4B"/>
+          <circle cx="105.5" cy="96.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="136" cy="98" r="5" fill="#1E1B4B"/>
+          <circle cx="137.5" cy="96.5" r="1.6" fill="#FFFFFF"/>
+
+          <!-- Cute Dimple & Smile -->
+          <path d="M117 110C119 112 121 112 123 110" stroke="#C97D5D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M108 121C113 128 127 128 132 121" stroke="#7F1D1D" stroke-width="3" stroke-linecap="round"/>
+          <path d="M105 119C104 121 104 123 105 124" stroke="#C97D5D" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Acoustic Guitar tilted across body -->
+          <g transform="translate(125, 178) rotate(-24)">
+            <!-- Guitar Neck -->
+            <rect x="26" y="-6" width="54" height="10" rx="3" fill="#78350F"/>
+            <!-- Headstock -->
+            <rect x="78" y="-9" width="14" height="16" rx="3" fill="#451A03"/>
+            <!-- Guitar Body -->
+            <ellipse cx="12" cy="0" rx="22" ry="18" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+            <ellipse cx="-10" cy="0" rx="26" ry="22" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+            <!-- Soundhole -->
+            <circle cx="10" cy="0" r="8" fill="#451A03" stroke="#FEF3C7" stroke-width="2"/>
+            <!-- Bridge -->
+            <rect x="-18" y="-7" width="4" height="14" rx="1.5" fill="#451A03"/>
+          </g>
+
+          <defs>
+            <linearGradient id="miguelBg" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFEDD5"/>
+              <stop offset="0.55" stop-color="#FEF3C7"/>
+              <stop offset="1" stop-color="#EDE9FE"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDER FUNCTIONS FOR EVERY SLIDE (0 TO 20)
+    // =========================================================================
+    function renderSlide() {
+      const stage = document.getElementById('app-stage');
+      const bottomNav = document.getElementById('bottom-nav');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+
+      const s = state.currentSlide;
+
+      // Update Header Progress
+      document.getElementById('header-section-label').textContent = slideTitles[s] || '';
+      document.getElementById('header-slide-counter').textContent = `${s} / 20`;
+      const pct = Math.max(4, Math.round((s / 20) * 100));
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+
+      const sel = document.getElementById('slide-jump-select');
+      if (sel) sel.value = String(s);
+
+      // Toggle Bottom Nav
+      if (s === 0) {
+        bottomNav.classList.add('hidden');
+      } else {
+        bottomNav.classList.remove('hidden');
+      }
+
+      // Configure Prev / Next labels
+      btnPrev.disabled = (s === 0);
+      btnPrev.classList.toggle('opacity-40', s === 0);
+
+      if (s === 15) {
+        btnNextLabel.textContent = 'Selesai ›';
+      } else if (s === 16) {
+        btnNextLabel.textContent = 'Hasil ›';
+      } else if (s === 20) {
+        btnNextLabel.textContent = 'Menu ↺';
+      } else {
+        btnNextLabel.textContent = 'Lanjut ›';
+      }
+
+      // Render slide HTML
+      let html = '';
+
+      switch (s) {
+        // ---------------------------------------------------------------------
+        // SLIDE 0: COVER
+        // ---------------------------------------------------------------------
+        case 0:
+          html = `
+            <div class="slide-enter bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl border border-marigold-200/80 relative overflow-hidden">
+              <!-- Decorative Top Marigold Ribbon -->
+              <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-marigold-400 via-rose-500 to-purple-600"></div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-marigold-100 text-marigold-800 font-bold text-xs tracking-wider uppercase border border-marigold-200">
+                    <span>✨ MEDIA PEMBELAJARAN INTERAKTIF · PSIKOLOGI</span>
+                  </div>
+
+                  <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-twilight-900 leading-tight">
+                    Menjelajahi Dunia Emosi:
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-marigold-600 via-orange-600 to-purple-700 mt-1">
+                      Belajar Psikologi Bersama Miguel
+                    </span>
+                  </h1>
+
+                  <!-- Author Metadata Card -->
+                  <div class="bg-gradient-to-br from-marigold-50/90 to-purple-50/70 rounded-2xl p-4 sm:p-5 border border-marigold-200/70 inline-block w-full sm:w-auto text-left">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                      <div>
+                        <span class="text-xs text-slate-500 block">Penyusun</span>
+                        <span class="font-bold text-twilight-900">Hikma Oktaviana</span>
+                      </div>
+                      <div>
+                        <span class="text-xs text-slate-500 block">NIM</span>
+                        <span class="font-bold text-twilight-900">A1R126012</span>
+                      </div>
+                      <div>
+                        <span class="text-xs text-slate-500 block">Jurusan</span>
+                        <span class="font-semibold text-slate-700">Psikologi</span>
+                      </div>
+                      <div>
+                        <span class="text-xs text-slate-500 block">Mata Kuliah</span>
+                        <span class="font-semibold text-slate-700">Teknologi Informasi</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <button onclick="goToSlide(1)" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-marigold-500 via-orange-500 to-rose-500 hover:from-marigold-600 hover:to-rose-600 text-white font-display font-bold text-lg shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+                      <span>Mulai Petualangan</span>
+                      <span class="text-xl">›</span>
+                    </button>
+
+                    <button onclick="toggleMusic()" class="w-full sm:w-auto px-4 py-3.5 rounded-2xl bg-white hover:bg-marigold-50 text-slate-700 font-semibold text-xs sm:text-sm border border-marigold-200 shadow-sm transition flex items-center justify-center gap-2">
+                      <span class="text-base">🔊</span>
+                      <span>Putar musik latar (klik ikon speaker)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center">
+                  ${getMiguelIllustrationSVG("w-52 h-52 sm:w-64 sm:h-64")}
+                  <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white/80 px-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
+                    <span>🎸</span>
+                    <span>Siap menjelajahi emosi & empati!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 1: MENU PETUALANGAN
+        // ---------------------------------------------------------------------
+        case 1:
+          const answeredCount = Object.keys(state.quizAnswers).length;
+          html = `
+            <div class="slide-enter space-y-6">
+              <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg border border-marigold-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                  <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">
+                    HALAMAN 1 · MENU PETUALANGAN
+                  </span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900">
+                    Welcome to the Adventure!
+                  </h2>
+                  <p class="text-slate-600 text-base sm:text-lg max-w-xl">
+                    Siap menjelajahi pikiran, perasaan, dan perilaku manusia? Pilih tujuan petualanganmu di bawah ini.
+                  </p>
+                  <div class="pt-2">
+                    <button onclick="goToSlide(2)" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-marigold-500 to-orange-500 hover:from-marigold-600 hover:to-orange-600 text-white font-display font-bold text-base shadow-md transition active:scale-95">
+                      MULAI ›
+                    </button>
+                  </div>
+                </div>
+                <div class="shrink-0">
+                  ${getMiguelIllustrationSVG("w-36 h-36 sm:w-40 sm:h-40")}
+                </div>
+              </div>
+
+              <!-- 4 Main Navigation Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="goToSlide(2)" class="group text-left bg-white hover:bg-marigold-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-marigold-200/80 hover:border-marigold-400 transition-all duration-200 flex flex-col justify-between">
+                  <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-2xl flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition">
+                      📚
+                    </div>
+                    <span class="text-xs font-bold text-marigold-600 uppercase tracking-wider">Halaman 2–9</span>
+                    <h3 class="font-display text-xl font-bold text-twilight-900 mt-1">Materi</h3>
+                    <p class="text-sm text-slate-600 mt-2">
+                      Psikologi dasar, 6 emosi utama, kecerdasan emosional, & kisah empati Miguel.
+                    </p>
+                  </div>
+                  <div class="mt-5 text-sm font-bold text-marigold-600 flex items-center gap-1">
+                    <span>Belajar Sekarang</span>
+                    <span class="group-hover:translate-x-1 transition">›</span>
+                  </div>
+                </button>
+
+                <button onclick="goToSlide(10)" class="group text-left bg-white hover:bg-sky-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-sky-200/80 hover:border-sky-400 transition-all duration-200 flex flex-col justify-between">
+                  <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white text-2xl flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition">
+                      🎮
+                    </div>
+                    <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Halaman 10</span>
+                    <h3 class="font-display text-xl font-bold text-twilight-900 mt-1">Game Emosi</h3>
+                    <p class="text-sm text-slate-600 mt-2">
+                      Mini Game: Tebak Emosi dari 5 situasi seru sehari-hari dengan umpan balik langsung!
+                    </p>
+                  </div>
+                  <div class="mt-5 text-sm font-bold text-sky-600 flex items-center gap-1">
+                    <span>Mainkan Game</span>
+                    <span class="group-hover:translate-x-1 transition">›</span>
+                  </div>
+                </button>
+
+                <button onclick="goToSlide(11)" class="group text-left bg-white hover:bg-purple-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-purple-200/80 hover:border-purple-400 transition-all duration-200 flex flex-col justify-between">
+                  <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white text-2xl flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition">
+                      🏆
+                    </div>
+                    <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Halaman 11–17</span>
+                    <h3 class="font-display text-xl font-bold text-twilight-900 mt-1">Kuis Utama</h3>
+                    <p class="text-sm text-slate-600 mt-2">
+                      20 soal pilihan ganda interaktif lengkap dengan kunci jawaban & perhitungan skor otomatis.
+                    </p>
+                  </div>
+                  <div class="mt-5 text-sm font-bold text-purple-600 flex items-center justify-between">
+                    <span>Mulai Kuis (${answeredCount}/20)</span>
+                    <span class="group-hover:translate-x-1 transition">›</span>
+                  </div>
+                </button>
+
+                <button onclick="goToSlide(18)" class="group text-left bg-white hover:bg-emerald-50/70 rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-emerald-200/80 hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between">
+                  <div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white text-2xl flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition">
+                      🌱
+                    </div>
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Halaman 18–20</span>
+                    <h3 class="font-display text-xl font-bold text-twilight-900 mt-1">Refleksi</h3>
+                    <p class="text-sm text-slate-600 mt-2">
+                      Ruang refleksi perasaanmu, latihan pernapasan 4 hitungan, kesimpulan, & penutup.
+                    </p>
+                  </div>
+                  <div class="mt-5 text-sm font-bold text-emerald-600 flex items-center gap-1">
+                    <span>Buka Refleksi</span>
+                    <span class="group-hover:translate-x-1 transition">›</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 2: APA ITU PSIKOLOGI?
+        // ---------------------------------------------------------------------
+        case 2:
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 2 · MATERI</span>
+                <span class="text-xs font-semibold text-slate-400">Dasar Ilmu Psikologi</span>
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900">
+                Apa Itu Psikologi?
+              </h2>
+
+              <!-- Highlight Core Definition -->
+              <div class="p-6 rounded-2xl bg-gradient-to-r from-twilight-900 to-purple-800 text-white shadow-md flex flex-col sm:flex-row items-center gap-5">
+                <div class="w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center text-4xl shrink-0">
+                  🧠
+                </div>
+                <div>
+                  <span class="text-xs uppercase tracking-wider font-bold text-marigold-300">Manusia</span>
+                  <p class="text-lg sm:text-xl font-bold mt-1 leading-snug">
+                    Psikologi adalah ilmu yang mempelajari <span class="text-marigold-300 underline decoration-wavy">perilaku</span> dan <span class="text-sky-300 underline decoration-wavy">proses mental</span> manusia.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2 Pillars: Perilaku & Proses Mental -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div class="rounded-3xl p-6 bg-amber-50/90 border-2 border-amber-200 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white text-2xl flex items-center justify-center shadow">
+                      🚶‍♂️
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-amber-950">Perilaku</h3>
+                  </div>
+                  <p class="text-slate-700 font-medium text-base">
+                    Tindakan yang bisa diamati secara langsung.
+                  </p>
+                  <div class="p-4 rounded-2xl bg-white border border-amber-200/80">
+                    <span class="text-xs font-bold text-amber-700 uppercase block mb-1">Contoh:</span>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-sm font-semibold">Berjalan</span>
+                      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-sm font-semibold">Berbicara</span>
+                      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-sm font-semibold">Tersenyum</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl p-6 bg-sky-50/90 border-2 border-sky-200 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white text-2xl flex items-center justify-center shadow">
+                      💭
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-sky-950">Proses Mental</h3>
+                  </div>
+                  <p class="text-slate-700 font-medium text-base">
+                    Aktivitas yang terjadi di dalam pikiran.
+                  </p>
+                  <div class="p-4 rounded-2xl bg-white border border-sky-200/80">
+                    <span class="text-xs font-bold text-sky-700 uppercase block mb-1">Contoh:</span>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-sm font-semibold">Mengingat</span>
+                      <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-sm font-semibold">Berpikir</span>
+                      <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-sm font-semibold">Merasakan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 3: MENGAPA PSIKOLOGI PENTING?
+        // ---------------------------------------------------------------------
+        case 3:
+          const whyCards = [
+            {
+              icon: '🪞',
+              title: 'Memahami diri sendiri',
+              desc: 'Mengenali kekuatan, kelemahan, dan perasaan kita.',
+              color: 'bg-orange-50 border-orange-200 hover:border-orange-400',
+              iconBg: 'bg-orange-500'
+            },
+            {
+              icon: '🌍',
+              title: 'Memahami orang lain',
+              desc: 'Melihat dunia dari sudut pandang yang berbeda.',
+              color: 'bg-purple-50 border-purple-200 hover:border-purple-400',
+              iconBg: 'bg-purple-600'
+            },
+            {
+              icon: '🧘',
+              title: 'Mengelola emosi',
+              desc: 'Menanggapi perasaan dengan cara yang sehat.',
+              color: 'bg-sky-50 border-sky-200 hover:border-sky-400',
+              iconBg: 'bg-sky-500'
+            },
+            {
+              icon: '🤝',
+              title: 'Membangun hubungan sosial',
+              desc: 'Berkomunikasi dan bekerja sama dengan baik.',
+              color: 'bg-emerald-50 border-emerald-200 hover:border-emerald-400',
+              iconBg: 'bg-emerald-500'
+            }
+          ];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 3 · MATERI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-3">
+                  Mengapa Psikologi Penting?
+                </h2>
+                <p class="text-slate-600 mt-1">Empat manfaat utama mempelajari psikologi dalam kehidupan sehari-hari:</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${whyCards.map((c, i) => `
+                  <div class="rounded-3xl p-6 border-2 ${c.color} transition-all duration-200 hover:-translate-y-1 shadow-sm">
+                    <div class="flex items-start gap-4">
+                      <div class="w-12 h-12 rounded-2xl ${c.iconBg} text-white text-2xl flex items-center justify-center shrink-0 shadow">
+                        ${c.icon}
+                      </div>
+                      <div>
+                        <span class="text-xs font-bold text-slate-400">Manfaat #${i + 1}</span>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-twilight-900">${c.title}</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1.5 leading-relaxed">${c.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 4: MENGENAL EMOSI
+        // ---------------------------------------------------------------------
+        case 4:
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 4 · MATERI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-3">
+                  Mengenal Emosi
+                </h2>
+              </div>
+
+              <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-marigold-500 to-rose-500 text-white shadow-lg flex flex-col sm:flex-row items-center gap-5">
+                <div class="text-5xl bg-white/20 w-20 h-20 rounded-3xl flex items-center justify-center shrink-0">
+                  💓
+                </div>
+                <div>
+                  <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Definisi Emosi</span>
+                  <p class="text-xl sm:text-2xl font-display font-bold mt-1 leading-snug">
+                    Emosi adalah reaksi perasaan dan tubuh terhadap suatu peristiwa.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-2">
+                <h3 class="font-display text-lg font-bold text-twilight-900">Peran emosi dalam hidup:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                    <p class="font-semibold text-slate-800">Membantu kita merespons situasi</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200 flex items-start gap-3.5">
+                    <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                    <p class="font-semibold text-slate-800">Menjadi cara kita berkomunikasi</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 flex items-start gap-3.5">
+                    <span class="w-9 h-9 rounded-xl bg-sky-500 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                    <p class="font-semibold text-slate-800">Memengaruhi keputusan dan perilaku</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 5: JENIS-JENIS EMOSI (INTERAKTIF)
+        // ---------------------------------------------------------------------
+        case 5:
+          const activeEmo = emotionsData[state.selectedEmotionIndex];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 5 · INTERAKTIF</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                    Jenis-Jenis Emosi
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-marigold-700 bg-marigold-50 px-4 py-2 rounded-full border border-marigold-200">
+                  👆 Klik salah satu wajah untuk mengenal emosinya!
+                </p>
+              </div>
+
+              <!-- 6 Interactive Emotion Face Buttons -->
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                ${emotionsData.map((emo, idx) => {
+                  const isSelected = idx === state.selectedEmotionIndex;
+                  return `
+                    <button onclick="selectEmotion(${idx})" class="p-3 sm:p-4 rounded-2xl border-2 transition-all duration-200 flex flex-col items-center gap-2 ${
+                      isSelected
+                        ? 'bg-gradient-to-b ' + emo.color + ' text-white border-transparent shadow-lg scale-105'
+                        : 'bg-slate-50 hover:bg-white text-slate-700 border-slate-200 hover:border-marigold-300'
+                    }">
+                      <span class="text-4xl sm:text-5xl transition-transform ${isSelected ? 'scale-110' : ''}">${emo.emoji}</span>
+                      <span class="font-display font-bold text-xs sm:text-sm">${emo.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Selected Emotion Detail Card -->
+              <div class="rounded-3xl p-6 sm:p-8 border-2 ${activeEmo.bgLight} transition-all duration-300 shadow-inner">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                  <div class="w-24 h-24 rounded-3xl bg-gradient-to-br ${activeEmo.color} flex items-center justify-center text-6xl shadow-lg shrink-0">
+                    ${activeEmo.emoji}
+                  </div>
+                  <div class="space-y-3 flex-1">
+                    <div class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${activeEmo.badge}">
+                      Emosi Dasar #${state.selectedEmotionIndex + 1}
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold">${activeEmo.name}</h3>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                      ${activeEmo.desc}
+                    </p>
+                    <div class="p-3.5 rounded-2xl bg-white/80 border border-black/5 text-sm sm:text-base font-semibold text-slate-700">
+                      📌 ${activeEmo.example}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 6: PETUALANGAN MENGENALI EMOSI (STUDI KASUS INTERAKTIF)
+        // ---------------------------------------------------------------------
+        case 6:
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">HALAMAN 6 · STUDI KASUS INTERAKTIF</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Petualangan Mengenali Emosi
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">Pilih emosi yang paling sesuai untuk setiap situasi berikut!</p>
+              </div>
+
+              <div class="space-y-5">
+                ${caseStudiesSlide6.map((cs) => {
+                  const userAns = state.caseAnswers[cs.id];
+                  return `
+                    <div class="rounded-3xl p-5 sm:p-6 bg-slate-50/90 border border-slate-200 space-y-4">
+                      <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-twilight-100 text-twilight-800 text-xs font-bold mb-2">
+                          ${cs.title}
+                        </span>
+                        <p class="font-semibold text-slate-800 text-base sm:text-lg">${cs.story}</p>
+                      </div>
+
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        ${cs.options.map((opt) => {
+                          const isPicked = userAns && userAns.label === opt.label;
+                          let btnStyle = 'bg-white hover:bg-marigold-50 text-slate-700 border-slate-200';
+                          if (isPicked) {
+                            btnStyle = opt.isCorrect
+                              ? 'bg-emerald-500 text-white border-emerald-600 shadow-md'
+                              : 'bg-rose-500 text-white border-rose-600 shadow-md';
+                          }
+                          return `
+                            <button onclick="answerCaseStudy(${cs.id}, '${opt.label}')" class="py-2.5 px-4 rounded-xl font-bold text-sm border-2 transition active:scale-95 ${btnStyle}">
+                              ${opt.label}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${userAns ? `
+                        <div class="p-3.5 rounded-2xl text-sm font-semibold flex items-center gap-2.5 ${
+                          userAns.isCorrect
+                            ? 'bg-emerald-100/90 text-emerald-900 border border-emerald-300'
+                            : 'bg-rose-100/90 text-rose-900 border border-rose-300'
+                        }">
+                          <span class="text-lg">${userAns.isCorrect ? '✅' : '💡'}</span>
+                          <span>${userAns.feedback}</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 7: MENGENAL KECERDASAN EMOSIONAL
+        // ---------------------------------------------------------------------
+        case 7:
+          const eqPillars = [
+            {
+              icon: '🔍',
+              title: 'Mengenali emosi',
+              desc: 'Sadar apa yang sedang kamu rasakan.',
+              bg: 'bg-amber-50 border-amber-200'
+            },
+            {
+              icon: '⚖️',
+              title: 'Mengelola emosi',
+              desc: 'Menanggapi perasaan dengan cara sehat.',
+              bg: 'bg-sky-50 border-sky-200'
+            },
+            {
+              icon: '💗',
+              title: 'Memahami emosi orang lain',
+              desc: 'Peka terhadap perasaan di sekitar kita.',
+              bg: 'bg-purple-50 border-purple-200'
+            },
+            {
+              icon: '🤝',
+              title: 'Membangun hubungan baik',
+              desc: 'Berkomunikasi dan bekerja sama dengan baik.',
+              bg: 'bg-emerald-50 border-emerald-200'
+            }
+          ];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 7 · MATERI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-3">
+                  Mengenal Kecerdasan Emosional
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-3xl bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-md">
+                <p class="text-lg sm:text-xl font-bold leading-relaxed">
+                  Kemampuan mengenali, memahami, dan mengelola emosi diri sendiri maupun orang lain.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${eqPillars.map((p) => `
+                  <div class="p-5 rounded-3xl border-2 ${p.bg} flex items-start gap-4">
+                    <div class="text-3xl bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+                      ${p.icon}
+                    </div>
+                    <div>
+                      <h3 class="font-display text-lg font-bold text-twilight-900">${p.title}</h3>
+                      <p class="text-slate-600 text-sm sm:text-base mt-1">${p.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 8: BELAJAR EMPATI BERSAMA MIGUEL
+        // ---------------------------------------------------------------------
+        case 8:
+          const activeMig = miguelEmpathyCards[state.selectedMiguelCard];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">HALAMAN 8 · KISAH EMPATI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Belajar Empati Bersama Miguel
+                </h2>
+              </div>
+
+              <!-- Story Box -->
+              <div class="rounded-3xl p-6 bg-gradient-to-br from-marigold-50 via-orange-50 to-purple-50 border border-marigold-200 flex flex-col md:flex-row items-center gap-6">
+                <div class="shrink-0">
+                  ${getMiguelIllustrationSVG("w-36 h-36")}
+                </div>
+                <div class="space-y-2 text-center md:text-left">
+                  <span class="inline-block px-3 py-1 rounded-full bg-white text-marigold-700 text-xs font-bold border border-marigold-200">
+                    🎸 Kisah Miguel (terinspirasi film Coco)
+                  </span>
+                  <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Miguel sangat mencintai musik, tetapi keluarganya melarangnya bermain gitar. Ia kesal dan merasa tidak dimengerti. Perlahan, Miguel belajar bahwa keluarganya punya alasan dan luka masa lalu. Saat ia mencoba memahami sudut pandang mereka, hubungan mereka menjadi lebih hangat.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 3 Interactive Cards -->
+              <div class="space-y-3">
+                <p class="text-xs sm:text-sm font-bold text-slate-500">
+                  👆 Klik salah satu kartu di bawah untuk melihat penjelasannya:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${miguelEmpathyCards.map((card, idx) => {
+                    const isSel = idx === state.selectedMiguelCard;
+                    return `
+                      <button onclick="selectMiguelCard(${idx})" class="p-4 rounded-2xl border-2 text-left transition-all ${
+                        isSel
+                          ? 'bg-twilight-900 text-white border-twilight-900 shadow-lg'
+                          : 'bg-white hover:bg-marigold-50 text-twilight-900 border-slate-200'
+                      }">
+                        <div class="flex items-center gap-3">
+                          <span class="text-2xl">${card.icon}</span>
+                          <span class="font-display font-bold text-sm sm:text-base">${card.step}</span>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Selected Card Explanation -->
+                <div class="p-6 rounded-3xl bg-purple-50 border-2 border-purple-200 text-purple-950 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-2xl">${activeMig.icon}</span>
+                    <h3 class="font-display text-xl font-bold text-purple-900">${activeMig.shortTitle}</h3>
+                  </div>
+                  <p class="text-base sm:text-lg leading-relaxed text-slate-700">
+                    ${activeMig.detail}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 9: CARA MENGELOLA EMOSI
+        // ---------------------------------------------------------------------
+        case 9:
+          const stepsManage = [
+            { num: 1, title: 'Kenali perasaan', desc: 'Sebutkan apa yang sedang kamu rasakan.', icon: '🏷️' },
+            { num: 2, title: 'Ambil jeda', desc: 'Berhenti sejenak sebelum bereaksi.', icon: '⏸️' },
+            { num: 3, title: 'Atur pernapasan', desc: 'Tarik napas dalam, hembuskan pelan.', icon: '🌬️' },
+            { num: 4, title: 'Sampaikan dengan baik', desc: 'Ungkapkan lewat kalimat "aku merasa...".', icon: '🗣️' },
+            { num: 5, title: 'Cari dukungan', desc: 'Bercerita kepada orang tepercaya.', icon: '🤗' }
+          ];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">HALAMAN 9 · MATERI PRAKTIS</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Cara Mengelola Emosi
+                </h2>
+                <p class="text-slate-600">5 langkah sehat saat menghadapi emosi yang kuat:</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                ${stepsManage.map((st) => `
+                  <div class="rounded-3xl p-5 bg-gradient-to-b from-white to-marigold-50/70 border-2 border-marigold-200/80 flex flex-col justify-between shadow-sm">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-full bg-marigold-500 text-white font-display font-bold flex items-center justify-center shadow">
+                          ${st.num}
+                        </span>
+                        <span class="text-2xl">${st.icon}</span>
+                      </div>
+                      <h3 class="font-display text-lg font-bold text-twilight-900">${st.title}</h3>
+                      <p class="text-sm text-slate-600 mt-2 leading-relaxed">${st.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 10: MINI GAME: TEBAK EMOSI
+        // ---------------------------------------------------------------------
+        case 10:
+          const miniCorrectCount = Object.values(state.miniGameAnswers).filter(a => a.isCorrect).length;
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-sky-200 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">HALAMAN 10 · MINI GAME</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                    Mini Game: Tebak Emosi
+                  </h2>
+                  <p class="text-slate-600">5 situasi, pilih emosinya!</p>
+                </div>
+                <div class="px-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-sm">
+                  🎯 Terjawab Benar: ${miniCorrectCount} / 5
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                ${miniGameSituations.map((item) => {
+                  const ans = state.miniGameAnswers[item.num];
+                  return `
+                    <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
+                      <p class="font-bold text-slate-800 text-base sm:text-lg">${item.text}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${item.options.map((opt) => {
+                          const isPicked = ans && ans.label === opt.label;
+                          let cls = 'bg-white hover:bg-sky-50 text-slate-700 border-slate-200';
+                          if (isPicked) {
+                            cls = opt.isCorrect
+                              ? 'bg-emerald-500 text-white border-emerald-600 shadow'
+                              : 'bg-rose-500 text-white border-rose-600 shadow';
+                          }
+                          return `
+                            <button onclick="answerMiniGame(${item.num}, '${opt.label}')" class="py-3 px-4 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95 ${cls}">
+                              <span class="text-xl">${opt.emoji}</span>
+                              <span>${opt.label}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${ans ? `
+                        <div class="p-3 rounded-2xl text-sm font-semibold flex items-center gap-2 ${
+                          ans.isCorrect
+                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                            : 'bg-rose-100 text-rose-900 border border-rose-300'
+                        }">
+                          <span>${ans.isCorrect ? '🎉' : '🔄'}</span>
+                          <span>${ans.feedback}</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDES 11–15: KUIS UTAMA (20 SOAL, 4 SOAL PER HALAMAN)
+        // ---------------------------------------------------------------------
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+          const pageIndex = s - 11; // 0 to 4
+          const startNum = pageIndex * 4 + 1;
+          const endNum = startNum + 3;
+          const pageQuestions = quizQuestions.slice(pageIndex * 4, pageIndex * 4 + 4);
+          const totalAnswered = Object.keys(state.quizAnswers).length;
+
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-purple-200 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">
+                    HALAMAN ${s} · KUIS UTAMA
+                  </span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                    Kuis Utama — Soal ${startNum}–${endNum} dari 20
+                  </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-3.5 py-2 rounded-2xl bg-purple-50 border border-purple-200 text-purple-900 text-xs sm:text-sm font-bold">
+                    Terjawab: ${totalAnswered}/20
+                  </span>
+                  <button onclick="goToSlide(16)" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Kunci Jawaban
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                ${pageQuestions.map((q) => {
+                  const chosenKey = state.quizAnswers[q.num];
+                  const isCorrect = chosenKey === q.correct;
+                  return `
+                    <div class="p-5 sm:p-6 rounded-3xl bg-slate-50/90 border border-slate-200 space-y-4">
+                      <div class="flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-twilight-900 text-white font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                          ${q.num}
+                        </span>
+                        <p class="font-bold text-slate-800 text-base sm:text-lg leading-snug">
+                          ${q.question}
+                        </p>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+                        ${q.options.map((opt) => {
+                          const isThisSelected = chosenKey === opt.key;
+                          let style = 'bg-white hover:bg-purple-50 text-slate-700 border-slate-200';
+                          if (isThisSelected) {
+                            style = (opt.key === q.correct)
+                              ? 'bg-emerald-500 text-white border-emerald-600 shadow'
+                              : 'bg-rose-500 text-white border-rose-600 shadow';
+                          }
+                          return `
+                            <button onclick="answerQuiz(${q.num}, '${opt.key}')" class="p-3.5 rounded-2xl border-2 text-left text-sm font-semibold transition flex items-center gap-3 active:scale-[0.99] ${style}">
+                              <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
+                                isThisSelected ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-700'
+                              }">
+                                ${opt.key}
+                              </span>
+                              <span>${opt.text}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${chosenKey ? `
+                        <div class="sm:ml-11 p-3 rounded-2xl text-sm font-bold flex items-center gap-2 ${
+                          isCorrect
+                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                            : 'bg-rose-100 text-rose-900 border border-rose-300'
+                        }">
+                          <span>${isCorrect ? '✅ Benar!' : '❌ Coba lagi!'}</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 16: KUNCI JAWABAN
+        // ---------------------------------------------------------------------
+        case 16:
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-purple-200 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">HALAMAN 16 · EVALUASI</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                    Kunci Jawaban
+                  </h2>
+                  <p class="text-slate-600 text-sm">Cocokkan jawaban kuis utamamu (Nomor 1 sampai 20):</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="goToSlide(11)" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+                    ‹ Ke Soal
+                  </button>
+                  <button onclick="goToSlide(17)" class="px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                    Lihat Hasil ›
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                ${quizQuestions.map((q) => {
+                  const userChoice = state.quizAnswers[q.num];
+                  const matched = userChoice === q.correct;
+                  return `
+                    <div class="p-3.5 rounded-2xl border-2 flex items-center justify-between ${
+                      userChoice
+                        ? (matched ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300')
+                        : 'bg-slate-50 border-slate-200'
+                    }">
+                      <span class="font-bold text-slate-600 text-sm">No. ${q.num}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-twilight-900 text-white font-display font-bold text-sm">
+                          ${q.correct}
+                        </span>
+                        ${userChoice ? `<span class="text-xs">${matched ? '✅' : '❌'}</span>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 17: HASIL KUIS (OTOMATIS + PEMILIH ANGKA 0-20 SEPERTI PPT)
+        // ---------------------------------------------------------------------
+        case 17:
+          const autoCorrectCount = quizQuestions.filter(q => state.quizAnswers[q.num] === q.correct).length;
+          const activeCorrectCount = state.manualScoreCount !== null ? state.manualScoreCount : autoCorrectCount;
+          const finalScore = activeCorrectCount * 5;
+
+          let motivationMsg = '';
+          let scoreTheme = '';
+          if (activeCorrectCount <= 4) {
+            motivationMsg = 'Tidak apa-apa. Belajar itu proses, mulai lagi dengan santai.';
+            scoreTheme = 'from-slate-600 to-slate-800';
+          } else if (activeCorrectCount <= 9) {
+            motivationMsg = 'Tetap semangat! Pelajari lagi materinya dan coba kuis sekali lagi.';
+            scoreTheme = 'from-amber-500 to-orange-600';
+          } else if (activeCorrectCount <= 13) {
+            motivationMsg = 'Bagus! Kamu di jalur yang tepat. Ulangi materi yang masih terasa sulit.';
+            scoreTheme = 'from-sky-500 to-blue-600';
+          } else if (activeCorrectCount <= 17) {
+            motivationMsg = 'Hebat! Pemahamanmu sudah bagus, tinggal sedikit lagi.';
+            scoreTheme = 'from-purple-500 to-indigo-600';
+          } else {
+            motivationMsg = 'Luar biasa! Kamu sudah memahami emosi dengan sangat baik.';
+            scoreTheme = 'from-emerald-500 to-teal-600';
+          }
+
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-purple-200 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">HALAMAN 17 · HASIL KUIS</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Hasil Kuis
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                  Skor dihitung otomatis dari jawabanmu (atau pilih angka 0–20 di bawah; tiap soal 5 poin):
+                </p>
+              </div>
+
+              <!-- Interactive Number Selector 0 - 20 -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                  <span>Pilih jumlah jawaban benarmu (0–20):</span>
+                  ${state.manualScoreCount !== null ? `
+                    <button onclick="resetManualScore()" class="text-purple-600 hover:underline">
+                      Gunakan skor otomatis (${autoCorrectCount})
+                    </button>
+                  ` : `<span class="text-emerald-600">Mode Skor Otomatis Aktif</span>`}
+                </div>
+                <div class="grid grid-cols-7 sm:grid-cols-11 gap-1.5">
+                  ${Array.from({ length: 21 }, (_, idx) => {
+                    const isSelected = activeCorrectCount === idx;
+                    return `
+                      <button onclick="setManualScore(${idx})" class="py-2 rounded-xl font-display font-bold text-sm transition ${
+                        isSelected
+                          ? 'bg-twilight-900 text-white shadow scale-105'
+                          : 'bg-white hover:bg-purple-100 text-slate-700 border border-slate-200'
+                      }">
+                        ${idx}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Score Result Banner -->
+              <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-r ${scoreTheme} text-white shadow-xl text-center space-y-3">
+                <div class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs sm:text-sm font-bold tracking-wide">
+                  Skor: ${finalScore} · Benar: ${activeCorrectCount} dari 20
+                </div>
+                <div class="font-display text-5xl sm:text-6xl font-bold">
+                  ${finalScore} <span class="text-2xl font-normal opacity-80">/ 100</span>
+                </div>
+                <p class="text-base sm:text-xl font-semibold max-w-xl mx-auto pt-1">
+                  “${motivationMsg}”
+                </p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button onclick="resetQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-marigold-500 hover:bg-marigold-600 text-white font-display font-bold text-sm shadow transition">
+                  ULANGI KUIS
+                </button>
+                <button onclick="goToSlide(1)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-twilight-900 hover:bg-twilight-800 text-white font-display font-bold text-sm shadow transition">
+                  KEMBALI KE MENU
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 18: REFLEKSI DIRI
+        // ---------------------------------------------------------------------
+        case 18:
+          const activeIdea = reflectionIdeas[state.selectedReflectionIdea];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-emerald-200 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">HALAMAN 18 · REFLEKSI</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Refleksi
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 space-y-2">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-emerald-950">
+                  Emosi apa yang paling sering kamu rasakan, dan bagaimana cara kamu mengelolanya?
+                </h3>
+                <p class="text-sm sm:text-base text-emerald-800 font-medium">
+                  Tidak ada jawaban benar atau salah. Semua perasaan boleh ada dan layak didengar.
+                </p>
+              </div>
+
+              <!-- Personal Reflection Journal Input -->
+              <div class="space-y-2">
+                <label for="reflection-textarea" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Catatan Refleksimu (Opsional):
+                </label>
+                <textarea id="reflection-textarea" oninput="updateReflectionText(this.value)" rows="3" placeholder="Tuliskan perasaanmu di sini dengan jujur dan santai..." class="w-full rounded-2xl p-4 bg-cream border-2 border-marigold-200 focus:border-emerald-400 focus:outline-none text-slate-700 text-sm sm:text-base">${state.reflectionJournalText}</textarea>
+              </div>
+
+              <!-- 3 Interactive Idea Cards -->
+              <div class="space-y-3">
+                <p class="text-xs sm:text-sm font-bold text-slate-500">
+                  💡 Butuh ide? Klik salah satu kartu di bawah:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  ${reflectionIdeas.map((idea, idx) => {
+                    const isSel = idx === state.selectedReflectionIdea;
+                    return `
+                      <button onclick="selectReflectionIdea(${idx})" class="p-4 rounded-2xl border-2 text-left transition flex items-center gap-3 ${
+                        isSel
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
+                          : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-200'
+                      }">
+                        <span class="text-2xl">${idea.icon}</span>
+                        <span class="font-display font-bold text-sm sm:text-base">${idea.title}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Selected Idea Explanation + Interactive Breathing Guide if 'napas' -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <h4 class="font-display text-lg font-bold text-twilight-900 flex items-center gap-2">
+                      <span>${activeIdea.icon}</span>
+                      <span>${activeIdea.heading}</span>
+                    </h4>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                      ${activeIdea.desc}
+                    </p>
+                  </div>
+
+                  ${activeIdea.id === 'napas' ? `
+                    <button onclick="startBreathingGuide()" class="shrink-0 px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm shadow transition">
+                      🌬️ Latihan 4 Hitungan
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 19: KESIMPULAN
+        // ---------------------------------------------------------------------
+        case 19:
+          const summaryItems = [
+            {
+              icon: '🧠',
+              title: 'Psikologi',
+              desc: 'Ilmu tentang perilaku dan proses mental manusia.',
+              bg: 'bg-amber-50 border-amber-200'
+            },
+            {
+              icon: '🎭',
+              title: 'Emosi',
+              desc: 'Enam emosi dasar memandu cara kita merespons situasi.',
+              bg: 'bg-rose-50 border-rose-200'
+            },
+            {
+              icon: '💜',
+              title: 'Empati',
+              desc: 'Memahami dan menghargai perasaan orang lain.',
+              bg: 'bg-purple-50 border-purple-200'
+            },
+            {
+              icon: '🌟',
+              title: 'Memahami diri & orang lain',
+              desc: 'Kunci mengelola emosi dan membangun hubungan sehat.',
+              bg: 'bg-emerald-50 border-emerald-200'
+            }
+          ];
+          html = `
+            <div class="slide-enter bg-white/95 rounded-3xl p-6 sm:p-10 shadow-lg border border-marigold-200/80 space-y-6">
+              <div>
+                <span class="px-3.5 py-1 rounded-full bg-marigold-100 text-marigold-800 text-xs font-bold">HALAMAN 19 · RANGKUMAN</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-twilight-900 mt-2">
+                  Kesimpulan
+                </h2>
+                <p class="text-slate-600">Empat inti pembelajaran dari petualangan kita hari ini:</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${summaryItems.map((item) => `
+                  <div class="p-6 rounded-3xl border-2 ${item.bg} flex items-start gap-4 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-white text-3xl flex items-center justify-center shadow-sm shrink-0">
+                      ${item.icon}
+                    </div>
+                    <div>
+                      <h3 class="font-display text-xl font-bold text-twilight-900">${item.title}</h3>
+                      <p class="text-slate-700 text-sm sm:text-base mt-1 leading-relaxed">${item.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // ---------------------------------------------------------------------
+        // SLIDE 20: PENUTUP
+        // ---------------------------------------------------------------------
+        case 20:
+          html = `
+            <div class="slide-enter bg-gradient-to-br from-twilight-900 via-purple-900 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-purple-700/50 text-center space-y-6 relative overflow-hidden">
+              <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+                ${getMiguelIllustrationSVG("w-40 h-40 sm:w-44 sm:h-44")}
+
+                <blockquote class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-marigold-300 leading-snug">
+                  “Setiap emosi memiliki cerita. Memahami perasaan adalah langkah awal memahami diri sendiri.”
+                </blockquote>
+
+                <div class="pt-2 space-y-1">
+                  <p class="font-display text-2xl font-bold text-white">Terima kasih!</p>
+                  <p class="text-sm sm:text-base text-purple-200 font-medium">
+                    Hikma Oktaviana · Psikologi · Teknologi Informasi
+                  </p>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button onclick="goToSlide(1)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-marigold-500 hover:bg-marigold-600 text-white font-display font-bold text-base shadow-lg transition">
+                    Kembali ke Menu
+                  </button>
+                  <button onclick="goToSlide(0)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-display font-bold text-base border border-white/20 transition">
+                    Ulangi dari Awal
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+      }
+
+      stage.innerHTML = html;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. INTERACTION HANDLERS
+    // =========================================================================
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index > 20) index = 20;
+      state.currentSlide = index;
+      renderSlide();
+    }
+
+    function nextSlide() {
+      if (state.currentSlide < 20) {
+        goToSlide(state.currentSlide + 1);
+      } else {
+        goToSlide(1);
+      }
+    }
+
+    function prevSlide() {
+      if (state.currentSlide > 0) {
+        goToSlide(state.currentSlide - 1);
+      }
+    }
+
+    function selectEmotion(idx) {
+      state.selectedEmotionIndex = idx;
+      renderSlide();
+    }
+
+    function answerCaseStudy(caseId, label) {
+      const cs = caseStudiesSlide6.find(c => c.id === caseId);
+      const opt = cs.options.find(o => o.label === label);
+      state.caseAnswers[caseId] = opt;
+      playFeedbackTone(opt.isCorrect);
+      renderSlide();
+    }
+
+    function selectMiguelCard(idx) {
+      state.selectedMiguelCard = idx;
+      renderSlide();
+    }
+
+    function answerMiniGame(num, label) {
+      const item = miniGameSituations.find(i => i.num === num);
+      const opt = item.options.find(o => o.label === label);
+      state.miniGameAnswers[num] = opt;
+      playFeedbackTone(opt.isCorrect);
+      renderSlide();
+    }
+
+    function answerQuiz(qNum, chosenKey) {
+      const q = quizQuestions.find(item => item.num === qNum);
+      state.quizAnswers[qNum] = chosenKey;
+      state.manualScoreCount = null; // keep auto-sync when answering
+      playFeedbackTone(chosenKey === q.correct);
+      renderSlide();
+    }
+
+    function setManualScore(count) {
+      state.manualScoreCount = count;
+      renderSlide();
+    }
+
+    function resetManualScore() {
+      state.manualScoreCount = null;
+      renderSlide();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      state.manualScoreCount = null;
+      showToast('🔄 Kuis berhasil direset');
+      goToSlide(11);
+    }
+
+    function selectReflectionIdea(idx) {
+      state.selectedReflectionIdea = idx;
+      renderSlide();
+    }
+
+    function updateReflectionText(val) {
+      state.reflectionJournalText = val;
+    }
+
+    function startBreathingGuide() {
+      showToast('🌬️ Tarik napas dalam... 1... 2... 3... 4... Hembuskan pelan...');
+    }
+
+    // Keyboard navigation support
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Initialize app on load
+    window.onload = function () {
+      initSlideDropdown();
+      renderSlide();
+    };
+  </script>
+</body>
+</html>
